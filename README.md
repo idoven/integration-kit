@@ -294,7 +294,11 @@ For each disease, Willem returns one of three levels in `diseases.<model>.code`.
 #### Recommended
 
 - **Colors:** show positive results (Suggestive, Highly Suggestive) in red or similar warning tones, and negative results (Borderline) in green or blue.
-- **Follow-up action:** show a short follow-up action next to each result, adapted to your clinical framework. Contact Idoven for recommended texts.
+- **Follow-up action:** show a short follow-up action next to each result. See the [display example](#display-example) below for the recommended texts; adapt them if a different clinical framework applies to your users, and contact Idoven if in doubt.
+
+#### Display example
+
+![Example of how Heart Failure results can be displayed](images/hf-results-example.png)
 
 ### ATTR amyloidosis (`attr` model)
 
@@ -319,6 +323,10 @@ For each disease, Willem returns one of three levels in `diseases.<model>.code`.
 | Non-Suggestive | Transthyretin Amyloid Cardiomyopathy (ATTR-CM) is considered unlikely. Routine clinical follow-up may be appropriate, and further investigation is generally not necessary unless clinical suspicion recommends it. |
 | Suspicious | Transthyretin Amyloid Cardiomyopathy (ATTR-CM) is considered possible. Further clinical evaluation may be appropriate, which could include cardiac biomarkers assessment (NT-proBNP and troponin) and transthoracic echocardiogram (TTE). Cardiac scintigraphy (e.g., Tc-PYP) with SPECT imaging may also be worth considering. Referral to an amyloidosis specialty center could be appropriate depending on the clinical context. |
 | Highly Suggestive | Transthyretin Amyloid Cardiomyopathy (ATTR-CM) is considered highly probable. A more detailed clinical evaluation is considered appropriate, including cardiac biomarkers assessment (such as NT-proBNP and troponin), and transthoracic echocardiogram (TTE). Cardiac scintigraphy (e.g., Tc-PYP) with SPECT imaging is also worth considering. Referral to an amyloidosis specialty center is worth considering depending on the clinical context. |
+
+#### Display example
+
+![Example of how ATTR amyloidosis results can be displayed](images/attr-results-example.png)
 
 ### Arrhythmias (`arrhythmias` model)
 
