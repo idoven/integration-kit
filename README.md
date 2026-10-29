@@ -33,16 +33,18 @@ Each environment has its own credentials and `contract_code`. The endpoints and 
 
 | Step | Endpoint |
 |---|---|
-| 1. [Log in](#1-log-in) to obtain an access token | `POST /v3/auth/login` |
-| 2. [Upload an ECG file](#2-upload-an-ecg-file) to create an analysis | `POST /v3/analyses/upload` |
-| 3. [Request the results](#3-request-the-results) until they are ready | `GET /v3/analyses/{id}/download` |
-| 4. [Download the outputs](#4-download-the-outputs) or [read individual resources](#5-read-individual-resources) | `GET /v3/analyses/{id}/resources/{type}` |
+| 1. [Log in](#1-log-in) to obtain an access token | [`POST /v3/auth/login`](https://api.sandbox.idoven.ai/v3/docs#tag/Auth/operation/login_v3_auth_login_post) |
+| 2. [Upload an ECG file](#2-upload-an-ecg-file) to create an analysis | [`POST /v3/analyses/upload`](https://api.sandbox.idoven.ai/v3/docs#tag/Analyses/operation/upload_analysis_v3_analyses_upload_post) |
+| 3. [Request the results](#3-request-the-results) until they are ready | [`GET /v3/analyses/{id}/download`](https://api.sandbox.idoven.ai/v3/docs#tag/Downloads/operation/download_analysis_v3_analyses__id__download_get) |
+| 4. [Download the outputs](#4-download-the-outputs) or [read individual resources](#5-read-individual-resources) | [`GET /v3/analyses/{id}/resources/{resource_type}`](https://api.sandbox.idoven.ai/v3/docs#tag/Analyses/operation/get_analysis_resource_v3_analyses__id__resources__resource_type__get) |
+
+The links in the Endpoint column go to the [API documentation](https://api.sandbox.idoven.ai/v3/docs), which describes every parameter, response and status code. This guide only covers how to use the endpoints together.
 
 ---
 
 ## 1. Log in
 
-Authenticate with your username and password. The request is sent as a form.
+Get an access token with your username and password, and send it in the `Authorization: Bearer <access_token>` header of every request.
 
 ```bash
 curl -X POST https://api.sandbox.idoven.ai/v3/auth/login \
@@ -51,67 +53,15 @@ curl -X POST https://api.sandbox.idoven.ai/v3/auth/login \
   --data-urlencode "password=YOUR_PASSWORD"
 ```
 
-Response (`200 OK`):
+Access tokens expire quickly. Use the [refresh token endpoint](https://api.sandbox.idoven.ai/v3/docs#tag/Auth/operation/refresh_token_v3_auth_token_post) to get new ones without logging in again. See [Log in](https://api.sandbox.idoven.ai/v3/docs#tag/Auth/operation/login_v3_auth_login_post) in the API documentation for token lifetime and refresh rules.
 
-```json
-{
-  "access_token": "eyJhbGciOi...",
-  "refresh_token": "eyJhbGciOi..."
-}
-```
-If the credentials are wrong, the API returns `401`.
-
-Send the access token in every request:
-
-```
-Authorization: Bearer <access_token>
-```
-
-### Token lifetime
-
-- The **access token expires after 10 minutes**.
-- Use the refresh token to get a new pair without logging in again:
-
-```bash
-curl -X POST https://api.sandbox.idoven.ai/v3/auth/token \
-  -H "Content-Type: application/json" \
-  -d '{"refresh_token": "<refresh_token>"}'
-```
-
-- A refresh token **can only be used once**. Always store the new refresh token returned.
-- Never commit credentials or tokens to source control.
+> ⚠️ Never commit credentials or tokens to source control.
 
 ---
 
 ## 2. Upload an ECG file
 
-`POST /v3/analyses/upload` on the upload host (`https://upload-v3.sandbox.idoven.ai`), as `multipart/form-data`. Maximum file size: 6 GB.
-
-| Field | Required | Description |
-|---|---|---|
-| `file` | Yes | The ECG file. Accepted: `.dcm/.dicom`, `.edf`, `.scp`, `.xml`, `.json`. The format is inferred from the file extension or content type. For the structure of `.json` files, see the `file` field of **Upload Analysis** in the [API documentation](https://api.sandbox.idoven.ai/v3/docs).  |
-| `contract_code` | Yes | Your contract code (see [Before you start](#before-you-start)). |
-| `processing_type` | Yes | `willem`. |
-| `models` | Yes | One or more of `arrhythmias`, `hf`, `attr`. Only the models included in your agreement with Idoven can be requested. Sent as a JSON array string. |
-| `channels_mapping_json` | Yes | JSON mapping standard lead names to the channel names in your file. Sent as a JSON string. See [Channels mapping](#channels-mapping). |
-
-### Channels mapping
-
-Keys are the standard leads: `I`, `II`, `III`, `aVR`, `aVL`, `aVF`, `V1`–`V6`. At least one is required.
-Values are the channel names as they appear in your file.
-
-Channel names depend on the device vendor. For example, some devices name the first lead `Lead I` and others just `I`. Check the channel names in your files before building the mapping.
-
-```json
-{
-  "I": "Lead I", "II": "Lead II", "III": "Lead III",
-  "aVR": "Lead aVR", "aVL": "Lead aVL", "aVF": "Lead aVF",
-  "V1": "Lead V1", "V2": "Lead V2", "V3": "Lead V3",
-  "V4": "Lead V4", "V5": "Lead V5", "V6": "Lead V6"
-}
-```
-
-### Example
+Send the file to the **upload host** (`https://upload-v3.sandbox.idoven.ai`). Maximum file size: 6 GB. See [Upload Analysis](https://api.sandbox.idoven.ai/v3/docs#tag/Analyses/operation/upload_analysis_v3_analyses_upload_post) for the required fields, accepted file formats and the structure of `.json` files.
 
 ```bash
 curl -X POST https://upload-v3.sandbox.idoven.ai/v3/analyses/upload \
@@ -123,28 +73,16 @@ curl -X POST https://upload-v3.sandbox.idoven.ai/v3/analyses/upload \
   -F 'channels_mapping_json={"I":"Lead I","II":"Lead II","III":"Lead III","aVR":"Lead aVR","aVL":"Lead aVL","aVF":"Lead aVF","V1":"Lead V1","V2":"Lead V2","V3":"Lead V3","V4":"Lead V4","V5":"Lead V5","V6":"Lead V6"}'
 ```
 
-Response (`201 Created`):
+- `contract_code` and `models`: use the ones you received from Idoven (see [Before you start](#before-you-start)).
+- `channels_mapping_json`: maps the standard lead names to the channel names in your file. Channel names depend on the device vendor: some devices name the first lead `Lead I` and others just `I`. Check the channel names in your files before building the mapping.
 
-```json
-{ "id": "12345678-1234-5678-1234-567812345678" }
-```
-
-Keep the analysis `id`: you need it to [request the results](#3-request-the-results).
+The response contains the analysis `id`. Keep it: you need it to [request the results](#3-request-the-results).
 
 ---
 
 ## 3. Request the results
 
-Analyses are processed asynchronously. Request a download link for the [format you need](#4-download-the-outputs) and
-repeat the request until it is ready.
-
-`GET /v3/analyses/{id}/download?format=<format>`
-
-| Response | Meaning |
-|---|---|
-| `202 Accepted` | Still processing. Retry later. |
-| `200 OK` | Ready. The response contains a `download_link`. |
-| `422 Unprocessable Entity` | The analysis or the file generation failed. See `message`. |
+Analyses are processed asynchronously. Request a download link for the [format you need](#6-interpreting-the-results) and repeat the request until the analysis is ready. See [Get Analysis Download Link](https://api.sandbox.idoven.ai/v3/docs#tag/Downloads/operation/download_analysis_v3_analyses__id__download_get) for the possible responses.
 
 Recommended polling: every 2 seconds for the first 10 seconds, then every 5 seconds. If the analysis is still processing after 5 minutes, [contact support](#support).
 
@@ -152,7 +90,7 @@ Recommended polling: every 2 seconds for the first 10 seconds, then every 5 seco
 
 ## 4. Download the outputs
 
-Request each output with the same endpoint and the `format` you need. See [Interpreting the results](#6-interpreting-the-results) for the available formats and what each one contains.
+When the analysis is ready, the response contains a temporary `download_link`. Download the file from it. Do not store the link: store the analysis `id` and request a new link when needed.
 
 ### Example: JSON results
 
@@ -161,44 +99,31 @@ curl "https://api.sandbox.idoven.ai/v3/analyses/<id>/download?format=json" \
   -H "Authorization: Bearer <access_token>"
 ```
 
-```json
-{
-  "status": "completed",
-  "download_link": "https://storage.googleapis.com/...",
-  "message": null
-}
-```
-
-Download the file from `download_link`. **Links expire after 1 hour**; request a new one if needed. Do not store the link: store the analysis `id` instead.
-
-To read the JSON results, see [Example: reading the JSON results](#example-reading-the-json-results).
+To read it, see [Example: reading the JSON results](#example-reading-the-json-results).
 
 ### Example: annotated DICOM
 
-When the source file is DICOM, Idoven returns the same file annotated with the analysis results,
-so it can be opened in your existing viewer or stored back in your PACS. To read it, see [Example: reading the annotated DICOM](#example-reading-the-annotated-dicom).
+When the source file is DICOM, Idoven returns the same file annotated with the analysis results, so it can be opened in your existing viewer or stored back in your PACS.
 
 ```bash
 curl "https://api.sandbox.idoven.ai/v3/analyses/<id>/download?format=dicom" \
   -H "Authorization: Bearer <access_token>"
 ```
 
+To read it, see [Example: reading the annotated DICOM](#example-reading-the-annotated-dicom).
+
 ---
 
 ## 5. Read individual resources
 
-`GET /v3/analyses/{id}/resources/{resource_type}`
-
-Returns a single result of an analysis directly in the response body, without a download link.
-Useful when your system only needs specific data instead of the full JSON or report, for example
-to show the detected findings in your UI, trigger alerts or store measurements in your own database.
+Returns a single result of an analysis directly in the response body, without a download link. Useful when your system only needs specific data instead of the full JSON or report, for example to show the detected findings in your UI, trigger alerts or store measurements in your own database.
 
 ```bash
 curl "https://api.sandbox.idoven.ai/v3/analyses/<id>/resources/label" \
   -H "Authorization: Bearer <access_token>"
 ```
 
-See the [API documentation](https://api.sandbox.idoven.ai/v3/docs) for all available resource types.
+See [Get analysis resource](https://api.sandbox.idoven.ai/v3/docs#tag/Analyses/operation/get_analysis_resource_v3_analyses__id__resources__resource_type__get) for all available resource types.
 
 ---
 
@@ -282,7 +207,7 @@ Each label is one finding on one lead:
 | `snomed_codes` | Equivalent SNOMED CT codes |
 | `hr_*` | Heart rate (bpm) during the finding, when applicable |
 
-To get the name of an `ontology_id`, use the ontology endpoint (`GET /v3/ontology`, available in 8 languages; see the [API documentation](https://api.sandbox.idoven.ai/v3/docs)):
+To get the name of an `ontology_id`, use the [ontology endpoint](https://api.sandbox.idoven.ai/v3/docs#tag/Ontology/operation/get_ontology_descriptions_v3_ontology_get):
 
 ```bash
 curl "https://api.sandbox.idoven.ai/v3/ontology?ontology_id=024001&ontology_id=015&language=en" \
@@ -341,7 +266,7 @@ When your integration works in the sandbox:
 3. Replace the sandbox hosts, credentials and `contract_code` with the production ones.
 4. Run a first analysis in production and check the results before going live.
 
-- [ ] Token refresh implemented (the access token expires after 10 minutes)
+- [ ] Token refresh implemented (see [Log in](#1-log-in))
 - [ ] Polling implemented with backoff and a timeout
 - [ ] Errors handled (`401`, `413`, `422`)
 - [ ] Analysis `id` stored to retrieve results later
