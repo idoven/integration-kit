@@ -237,7 +237,7 @@ Each label is one finding on one lead:
 | `snomed_codes` | Equivalent SNOMED CT codes |
 | `hr_*` | Heart rate (bpm) during the finding, when applicable |
 
-To see what each `ontology_id` means, use the [ontology endpoint](https://api.sandbox.idoven.ai/v3/docs#tag/Ontology/operation/get_ontology_descriptions_v3_ontology_get):
+To see what each `ontology_id` means, use the [ontology endpoint](https://api.sandbox.idoven.ai/v3/docs#tag/Ontology/operation/get_ontology_descriptions_v3_ontology_get) and take the `short_description` or `short_label` field of the response:
 
 ```bash
 curl "https://api.sandbox.idoven.ai/v3/ontology?ontology_id=024001&ontology_id=015&language=en" \
@@ -346,7 +346,7 @@ For each detected event, Willem returns its start (`onset`), end (`offset`) and 
 
 #### Required
 
-- **Event names:** show the name of each finding, not its `ontology_id`. Get the names from the [ontology endpoint](https://api.sandbox.idoven.ai/v3/docs#tag/Ontology/operation/get_ontology_descriptions_v3_ontology_get).
+- **Event names:** show the name of each finding, not its `ontology_id`. Use the `short_description` or `short_label` field returned by the [ontology endpoint](https://api.sandbox.idoven.ai/v3/docs#tag/Ontology/operation/get_ontology_descriptions_v3_ontology_get).
 
 #### Recommended
 
