@@ -18,35 +18,19 @@ The models available to you (´arrhythmias´, ´hf´, ´attr´) depend on your a
 | | Sandbox |
 |---|---|
 | Reference documentation | https://api.sandbox.idoven.ai/v3/docs |
-| Interactive documentation | https://api.sandbox.idoven.ai/v3/test (try requests from your browser) |
+| Interactive documentation | https://api.sandbox.idoven.ai/v3/test|
 
 Production hosts and credentials are provided at go-live.
 
-> [!TIP]
-> Send uploads to the **upload host**. The API host also accepts uploads, but only up to 100 MB and with a shorter timeout.
-
-## API documentation (staging)
-
-| | URL |
-|---|---|
-| Reference documentation | https://api.staging.idoven.ai/v3/docs |
-| Interactive documentation (try requests from the browser) | https://api.staging.idoven.ai/v3/test |
-
-## Environments
-
-| Environment | API host | Upload host |
-|---|---|---|
-| Staging | `https://api.staging.idoven.ai` | `https://upload-v3.staging.idoven.ai` |
-
-> Send uploads to the **upload host**. The main API host also accepts uploads, but only up to
-> 100 MB and with a shorter timeout, so the upload host is recommended for all files.
 
 ## Integration flow
 
-1. **Log in** to obtain an access token.
-2. **Upload** an ECG file to create an analysis.
-3. **Request the results** until they are ready (polling).
-4. **Download** the outputs (JSON, annotated DICOM, PDF) or read individual resources.
+| Step | Endpoint |
+|---|---|
+| 1. [Log in](#1-log-in) to obtain an access token | `POST /v3/auth/login` |
+| 2. [Upload an ECG file](#2-upload-an-ecg-file) to create an analysis | `POST /v3/analyses/upload` |
+| 3. [Request the results](#3-request-the-results) until they are ready | `GET /v3/analyses/{id}/download` |
+| 4. [Download the outputs](#4-download-the-outputs) or [read individual resources](#5-read-individual-resources) | `GET /v3/analyses/{id}/resources/{type}` |
 
 ---
 
@@ -91,9 +75,9 @@ curl -X POST https://api.staging.idoven.ai/v3/auth/token \
 
 ---
 
-## 2. Upload a DICOM file
+## 2. Upload an ECG file
 
-`POST /v3/analyses/upload` on the **upload host**, as `multipart/form-data`.
+`POST /v3/analyses/upload`, as `multipart/form-data`. Maximum file size: 100 MB.
 
 | Field | Required | Description |
 |---|---|---|
