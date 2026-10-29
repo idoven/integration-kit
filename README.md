@@ -9,7 +9,7 @@ You need the following from your Idoven contact:
 - Your contract_code
 - The models enabled for your contract
 
-The models available to you (´arrhythmias´, ´hf´, ´attr´) depend on your agreement with Idoven.
+The models available to you (`arrhythmias`, `hf`, `attr`) depend on your agreement with Idoven.
 
 > ⚠️ Do not upload real patient data to the sandbox. Use the example files in the input/ folder or de-identified ECGs.
 
@@ -39,13 +39,13 @@ Production hosts and credentials are provided at go-live.
 Authenticate with your username and password. The request is sent as a form.
 
 ```bash
-curl -X POST https://api.staging.idoven.ai/v3/auth/login \
+curl -X POST https://api.sandbox.idoven.ai/v3/auth/login \
   -H "Content-Type: application/x-www-form-urlencoded" \
-  -d "username=you@example.com" \
-  -d "password=YOUR_PASSWORD"
+  --data-urlencode "username=you@example.com" \
+  --data-urlencode "password=YOUR_PASSWORD"
 ```
 
-Response:
+Response (200 OK):
 
 ```json
 {
@@ -53,6 +53,7 @@ Response:
   "refresh_token": "eyJhbGciOi..."
 }
 ```
+If the credentials are wrong, the API returns 401.
 
 Send the access token in every request:
 
@@ -66,18 +67,19 @@ Authorization: Bearer <access_token>
 - Use the refresh token to get a new pair without logging in again:
 
 ```bash
-curl -X POST https://api.staging.idoven.ai/v3/auth/token \
+curl -X POST https://api.sandbox.idoven.ai/v3/auth/token \
   -H "Content-Type: application/json" \
   -d '{"refresh_token": "<refresh_token>"}'
 ```
 
 - A refresh token **can only be used once**. Always store the new refresh token returned.
+- Never commit credentials or tokens to source control.
 
 ---
 
 ## 2. Upload an ECG file
 
-`POST /v3/analyses/upload`, as `multipart/form-data`. Maximum file size: 100 MB.
+POST /v3/analyses/upload, as multipart/form-data. Maximum file size: 100 MB. Larger files are rejected with 413 Payload Too Large.
 
 | Field | Required | Description |
 |---|---|---|
