@@ -45,7 +45,7 @@ curl -X POST https://api.sandbox.idoven.ai/v3/auth/login \
   --data-urlencode "password=YOUR_PASSWORD"
 ```
 
-Response (200 OK):
+Response (`200 OK`):
 
 ```json
 {
@@ -53,7 +53,7 @@ Response (200 OK):
   "refresh_token": "eyJhbGciOi..."
 }
 ```
-If the credentials are wrong, the API returns 401.
+If the credentials are wrong, the API returns `401`.
 
 Send the access token in every request:
 
