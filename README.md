@@ -306,7 +306,13 @@ For each disease, Willem returns one of three levels in `diseases.<model>.code`.
 #### Recommended
 
 - **Colors:** show positive results (Suggestive, Highly Suggestive) in red or similar warning tones, and negative results (Borderline) in green or blue.
-- **Follow-up action:** show a short follow-up action next to each result. See the [display example](#display-example) below for the recommended texts; adapt them if a different clinical framework applies to your users, and contact Idoven if in doubt.
+- **Follow-up action:** show a short follow-up action next to each result. Adapt the texts below if a different clinical framework applies to your users, and contact Idoven if in doubt. If space is limited, the supporting data in the table above takes priority.
+
+| Suspicion level (Heart Failure) | Follow-up action |
+|---|---|
+| Borderline | Heart Failure is considered unlikely, but it cannot be completely ruled out. Routine clinical follow-up is recommended; further investigation may be necessary if clinical suspicion recommends it. |
+| Suggestive | Heart Failure is considered probable. A more detailed clinical evaluation may be appropriate, which could include further clinical investigations, red flag assessment, cardiac biomarkers (such as NT-proBNP and troponin), and echocardiography. Referral to a specialized center may also be worth considering depending on the clinical context. |
+| Highly Suggestive | Heart Failure is considered highly probable. A more detailed clinical evaluation is considered appropriate, including further clinical investigations, red flag assessment, cardiac biomarkers (such as NT-proBNP and troponin), and echocardiography. Referral to a specialized center is also worth considering depending on the clinical context. |
 
 #### Display example
 
