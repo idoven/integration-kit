@@ -246,9 +246,9 @@ Codes starting with `500` are waves and intervals (measurements), not abnormalit
 |---|---|
 | `hf` | Heart failure model |
 | `attr` | Cardiac amyloidosis (ATTR) model |
-| `code` | Risk level: `<model>_level_low`, `<model>_level_medium`, … |
-| `*_score` | Model score between 0 and 1. Higher means higher risk |
-| `snomed_codes` | SNOMED CT code of the condition, when the risk level is relevant |
+| `code` | Level returned by the model: `<model>_level_low`, `<model>_level_medium` or `<model>_level_high`. See [7. Presenting the results to clinicians](#7-presenting-the-results-to-clinicians) for how to display it |
+| `*_score` | Model score between 0 and 1. Higher means higher likelihood of the disease |
+| `snomed_codes` | SNOMED CT code of the condition, when the level is relevant |
 
 Use `code` to show the result to users; the score is useful for your own thresholds or analytics.
 
@@ -258,28 +258,31 @@ Use `code` to show the result to users; the score is useful for your own thresho
 
 How Willem results must be shown in your user interface. Rules marked as **required** are mandatory; if you need to deviate from them, contact Idoven first. The rest are recommendations.
 
-### ATTR amyloidosis (`attr` model)
+### Disease results (`hf` and `attr` models)
 
-The `attr` model returns one of three likelihood levels in `diseases.attr.code`. `attr_level_low` is a negative result (ATTR is unlikely); `attr_level_medium` and `attr_level_high` are positive results, with `high` indicating a greater probability than `medium`.
+For each disease, Willem returns one of three levels in `diseases.<model>.code`. `<model>_level_low` is a negative result; `<model>_level_medium` and `<model>_level_high` are positive results, with `high` indicating a greater probability than `medium`. Each level is shown to clinicians as a suspicion level, based on the Positive Predictive Value (PPV) or Negative Predictive Value (NPV) obtained during the algorithm's clinical validation.
 
 #### Required
 
-- **Disease name:** always write the full name, **ATTR amyloidosis**, wherever the result is shown. Do not use abbreviations or partial names.
-- **Terminology:** never use the word "risk" when showing or referring to ATTR levels. Use "suspicion level" or "likelihood level" instead.
-- **Label and supporting data:** show the label that corresponds to the level, always together with its supporting data:
+- **Disease name:** always write the full name of the disease wherever the result is shown: **Heart Failure** or **ATTR amyloidosis**. Do not use abbreviations or partial names.
+- **Terminology:** never use the word "risk" when showing or referring to the levels. Use "suspicion level" or "likelihood level" instead.
+- **Suspicion level and supporting data:** show the suspicion level that corresponds to the `code`, always together with its supporting data:
 
-| `code` | Label | Supporting data (show together with the label) |
-|---|---|---|
-| `attr_level_low` | Non-Suggestive | For this group, 88.90% of similar negative results correctly ruled out ATTR-CM. |
-| `attr_level_medium` | Suspicious | For this group, 50% of similar positive results were confirmed to have ATTR-CM. |
-| `attr_level_high` | Highly Suggestive | For this group, 86.80% of similar positive results were confirmed to have ATTR-CM. |
+| Disease | `code` | Suspicion level | Validation metric | Supporting data (show together with the suspicion level) |
+|---|---|---|---|---|
+| Heart Failure | `hf_level_low` | Borderline | NPV 69.11% | For this group, 69.11% of similar negative results correctly ruled out heart failure. |
+| Heart Failure | `hf_level_medium` | Suggestive | PPV 72.42% | For this group, 72.42% of similar positive results were confirmed to have heart failure. |
+| Heart Failure | `hf_level_high` | Highly Suggestive | PPV 93.00% | For this group, 93.00% of similar positive results were confirmed to have heart failure. |
+| ATTR amyloidosis | `attr_level_low` | Non-Suggestive | NPV 80.67% | For this group, 80.67% of similar negative results correctly ruled out ATTR-CM. |
+| ATTR amyloidosis | `attr_level_medium` | Suspicious | PPV 60.33% | For this group, 60.33% of similar positive results were confirmed to have ATTR-CM. |
+| ATTR amyloidosis | `attr_level_high` | Highly Suggestive | PPV 90.97% | For this group, 90.97% of similar positive results were confirmed to have ATTR-CM. |
 
 #### Recommended
 
-- **Colors:** show positive results (Suspicious, Highly Suggestive) in red or similar warning tones, and negative results (Non-Suggestive) in green or blue.
-- **Follow-up action:** show a short follow-up action next to each result. The texts below are based on the American College of Cardiology (ACC) recommendations; adapt them if a different clinical framework applies to your users, and contact Idoven if in doubt. If space is limited, the supporting data in the table above takes priority.
+- **Colors:** show positive results (medium and high levels) in red or similar warning tones, and negative results (low level) in green or blue.
+- **Follow-up action:** show a short follow-up action next to each result. The texts below apply to ATTR amyloidosis and are based on the American College of Cardiology (ACC) recommendations; adapt them if a different clinical framework applies to your users, and contact Idoven if in doubt. If space is limited, the supporting data in the table above takes priority.
 
-| Label | Follow-up action |
+| Suspicion level (ATTR amyloidosis) | Follow-up action |
 |---|---|
 | Non-Suggestive | Transthyretin Amyloid Cardiomyopathy (ATTR-CM) is considered unlikely. Routine clinical follow-up may be appropriate, and further investigation is generally not necessary unless clinical suspicion recommends it. |
 | Suspicious | Transthyretin Amyloid Cardiomyopathy (ATTR-CM) is considered possible. Further clinical evaluation may be appropriate, which could include cardiac biomarkers assessment (NT-proBNP and troponin) and transthoracic echocardiogram (TTE). Cardiac scintigraphy (e.g., Tc-PYP) with SPECT imaging may also be worth considering. Referral to an amyloidosis specialty center could be appropriate depending on the clinical context. |
