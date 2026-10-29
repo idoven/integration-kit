@@ -146,7 +146,7 @@ Available resource types (`resource_type` parameter):
 | `signal` | Processed signal in IDO format |
 | `source` | Original uploaded file |
 | `report` | Report |
-| `udi_willem` | Willem™ device UDI (regulatory traceability) |
+| `udi_willem` | Willem device UDI (regulatory traceability) |
 
 See [Get analysis resource](https://api.sandbox.idoven.ai/v3/docs#tag/Analyses/operation/get_analysis_resource_v3_analyses__id__resources__resource_type__get) for the request details.
 
