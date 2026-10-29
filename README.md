@@ -79,11 +79,11 @@ curl -X POST https://api.sandbox.idoven.ai/v3/auth/token \
 
 ## 2. Upload an ECG file
 
-POST /v3/analyses/upload on the upload host (https://upload-v3.sandbox.idoven.ai), as multipart/form-data. Maximum file size: 6 GB.
+`POST /v3/analyses/upload` on the upload host (`https://upload-v3.sandbox.idoven.ai`), as `multipart/form-data`. Maximum file size: 6 GB.
 
 | Field | Required | Description |
 |---|---|---|
-| `file` | Yes | The ECG file. Accepted: `.dcm/.dicom`, `.edf`, `.scp`, `.xml`, `.json`. The format is inferred from the file extension or content type. For JSON files, see JSON file format |
+| `file` | Yes | The ECG file. Accepted: `.dcm/.dicom`, `.edf`, `.scp`, `.xml`, `.json`. The format is inferred from the file extension or content type. For the structure of `.json` files, see the `file` field of Upload Analysis in the API documentation.  |
 | `contract_code` | Yes | Your contract code. |
 | `processing_type` | Yes | `willem`. |
 | `models` | Yes | One or more of `arrhythmias`, `hf`, `attr`. Only the models included in your agreement with Idoven can be requested. Sent as a JSON array string. |
@@ -92,8 +92,6 @@ POST /v3/analyses/upload on the upload host (https://upload-v3.sandbox.idoven.ai
 ### Channels mapping
 
 Keys are the standard leads: `I`, `II`, `III`, `aVR`, `aVL`, `aVF`, `V1`–`V6`. At least one is required.
-Values are the channel names as they appear in your file.
-
 Values are the channel names as they appear in your file.
 
 Channel names depend on the device vendor. For example, some devices name the first lead `Lead I` and others just `I`. Check the channel names in your files before building the mapping.
@@ -107,12 +105,6 @@ Channel names depend on the device vendor. For example, some devices name the fi
 }
 ```
 
-### JSON file format
-If you upload a `.json` file, it must contain:
-
-| Field | Required | Description |
-|---|---|---|
-| `sample_frequency` | Yes | The ECG file. Accepted: `.dcm/.dicom`, `.edf`, `.scp`, `.xml`, `.json`. The format is inferred from the file extension or content type. For JSON files, see JSON file format |
 ### Example
 
 ```bash
@@ -148,7 +140,7 @@ repeat the request until it is ready.
 | `200 OK` | Ready. The response contains a `download_link`. |
 | `422 Unprocessable Entity` | The analysis or the file generation failed. See `message`. |
 
-Recommended polling: start at a few seconds and back off progressively.
+Recommended polling: every 2 seconds for the first 10 seconds, then every 5 seconds. If the analysis is still processing after 5 minutes, contact support.
 
 ---
 
@@ -169,7 +161,7 @@ curl "https://api.staging.idoven.ai/v3/analyses/<id>/download?format=json" \
 }
 ```
 
-Download the file from `download_link`. **Links expire after 1 hour**; request a new one if needed.
+Download the file from `download_link`. **Links expire after 1 hour**; request a new one if needed. Do not store the link: store the analysis `id` instead.
 
 ### Annotated DICOM
 
@@ -177,7 +169,7 @@ When the source file is DICOM, Idoven returns the same file annotated with the a
 so it can be opened in your existing viewer or stored back in your PACS.
 
 ```bash
-curl "https://api.staging.idoven.ai/v3/analyses/<id>/download?format=dicom" \
+curl "https://api.sandbox.idoven.ai/v3/analyses/<id>/download?format=dicom" \
   -H "Authorization: Bearer <access_token>"
 ```
 
@@ -198,11 +190,11 @@ The annotated DICOM:
 | `dicom` / `scp` / `xml` | Annotated file in the original format (only for sources in that format) |
 
 Optional parameter `download_link_content_disposition`: `inline` (open in the browser) or
-`attachment` (force download).
+`attachment` (force download). If omitted, the storage default applies.
 
 ---
 
-## 5. Resources endpoint
+## 5. Read individual resources
 
 `GET /v3/analyses/{id}/resources/{resource_type}`
 
@@ -211,7 +203,7 @@ Useful when your system only needs specific data instead of the full JSON or rep
 to show the detected findings in your UI, trigger alerts or store measurements in your own database.
 
 ```bash
-curl "https://api.staging.idoven.ai/v3/analyses/<id>/resources/label" \
+curl "https://api.sandbox.idoven.ai/v3/analyses/<id>/resources/label" \
   -H "Authorization: Bearer <access_token>"
 ```
 
@@ -344,91 +336,23 @@ Use `code` to show the result to users; the score is useful for your own thresho
 
 ---
 
-## Kit contents
+## Examples
+- `input/`: example ECG files from different devices, as uploaded to the API.
+- `output/`: the outputs generated for each input (annotated DICOM, JSON results and PDF report), named after the input file.
 
-```
-partner-integration-kit/
-├── README.md
-├── input/                                    ← example ECG files uploaded
-│   ├── example-01-edan-se12.dcm
-│   ├── example-02-schiller-ft1.dcm
-│   └── example-03-edan-se1200pro.dcm
-└── output/                                   ← outputs generated for each example
-    ├── example-01-edan-se12.dicom            ← annotated DICOM
-    ├── example-01-edan-se12.json             ← JSON results
-    ├── report_example-01-edan-se12.pdf       ← PDF report
-    ├── example-02-schiller-ft1.dicom
-    ├── example-02-schiller-ft1.json
-    ├── report_example-02-schiller-ft1.pdf
-    ├── example-03-edan-se1200pro.dicom
-    ├── example-03-edan-se1200pro.json
-    └── report_example-03-edan-se1200pro.pdf
-```
+Use them to check your parsing and display logic before using your own files. In a real integration, use the analysis id returned by the upload to identify results.
 
-Files are named after each example (number, device vendor and model). In a real integration,
-use the analysis `id` returned by the upload to identify results.
 
-## Example analyses
+## Go-live checklist
+[ ] Production credentials and hosts received from Idoven
+[ ] Token refresh implemented (the access token expires after 10 minutes)
+[ ] Polling implemented with backoff and a timeout
+[ ] Errors handled (`401`, `413`, `422`)
+[ ] Analysis id stored to retrieve results later
+[ ] Results checked against the examples in the output/ folder
 
-| Example | Device | Signal | Models | Notes |
-|---|---|---|---|---|
-| `example-01-edan-se12` | EDAN SE-12 | 12 leads, 10 s @ 1000 Hz | `arrhythmias`, `hf`, `attr` | |
-| `example-02-schiller-ft1` | Schiller FT-1 | 12 leads, 30 s @ 1000 Hz | `arrhythmias` | **Contains arrhythmias** |
-| `example-03-edan-se1200pro` | EDAN SE-1200 Pro | 12 leads, 10 s @ 1000 Hz | `arrhythmias`, `hf`, `attr` | |
+## Support
+Questions or issues: https://idoven.atlassian.net/servicedesk/customer/portals. Include the analysis id when reporting a problem.
 
-Channel names depend on the device vendor, so the channels mapping differs between examples.
-The values below are the payloads sent to `POST /v3/analyses/upload` (`contract_code` is dummy data).
+API version: v3 · Last updated: 29/10/2026
 
-### `example-01-edan-se12` 
-
-```json
-{
-  "file": "input/example-01-edan-se12.dcm",
-  "contract_code": "DEMO_CONTRACT",
-  "processing_type": "willem",
-  "models": ["arrhythmias", "hf", "attr"],
-  "channels_mapping_json": {
-    "I": "Lead I", "II": "Lead II", "III": "Lead III",
-    "aVR": "Lead aVR", "aVL": "Lead aVL", "aVF": "Lead aVF",
-    "V1": "Lead V1", "V2": "Lead V2", "V3": "Lead V3",
-    "V4": "Lead V4", "V5": "Lead V5", "V6": "Lead V6"
-  }
-}
-```
-
-### `example-02-schiller-ft1`
-
-```json
-{
-  "file": "input/example-02-schiller-ft1.dcm",
-  "contract_code": "DEMO_CONTRACT",
-  "processing_type": "willem",
-  "models": ["arrhythmias"],
-  "channels_mapping_json": {
-    "I": "I", "II": "II", "III": "III",
-    "aVR": "aVR", "aVL": "aVL", "aVF": "aVF",
-    "V1": "V1", "V2": "V2", "V3": "V3",
-    "V4": "V4", "V5": "V5", "V6": "V6"
-  }
-}
-```
-
-### `example-03-edan-se1200pro`
-
-```json
-{
-  "file": "input/example-03-edan-se1200pro.dcm",
-  "contract_code": "DEMO_CONTRACT",
-  "processing_type": "willem",
-  "models": ["arrhythmias", "hf", "attr"],
-  "channels_mapping_json": {
-    "I": "Lead I", "II": "Lead II", "III": "Lead III",
-    "aVR": "Lead aVR", "aVL": "Lead aVL", "aVF": "Lead aVF",
-    "V1": "Lead V1", "V2": "Lead V2", "V3": "Lead V3",
-    "V4": "Lead V4", "V5": "Lead V5", "V6": "Lead V6"
-  }
-}
-```
-
-> In the actual request, `models` and `channels_mapping_json` are sent as JSON strings inside the
-> multipart form (see the `curl` example in section 2).
