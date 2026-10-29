@@ -276,7 +276,7 @@ How Willem results must be shown in your user interface. Rules marked as **requi
 #### Required
 
 - **Scores:** the `*_score` fields can be used internally to monitor how the models behave, but they must **never** be shown to end users. Show the suspicion level instead.
-- **Terminology:** never use the word "risk" when showing or referring to Willem results. Use "suspicion level" or "likelihood level" instead.
+- **Terminology:** never use the word "risk" when showing or referring to Willem results. Use "suspicion level" instead.
 - **Names:** always write the full name of the disease or finding wherever the result is shown. Do not use abbreviations or partial names.
 
 #### Recommended
