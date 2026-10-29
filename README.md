@@ -79,20 +79,24 @@ curl -X POST https://api.sandbox.idoven.ai/v3/auth/token \
 
 ## 2. Upload an ECG file
 
-POST /v3/analyses/upload, as multipart/form-data. Send it to the same API host as the rest of the requests. Maximum file size: 6 GB.
+POST /v3/analyses/upload on the upload host (https://upload-v3.sandbox.idoven.ai), as multipart/form-data. Maximum file size: 6 GB.
 
 | Field | Required | Description |
 |---|---|---|
 | `file` | Yes | The ECG file. Accepted: `.dcm/.dicom`, `.edf`, `.scp`, `.xml`, `.json`. The format is inferred from the file extension or content type. For JSON files, see JSON file format |
 | `contract_code` | Yes | Your contract code. |
 | `processing_type` | Yes | `willem`. |
-| `models` | Yes | One or more of `arrhythmias`, `hf`, `attr`. Must be enabled in your contract. |
-| `channels_mapping_json` | Yes | JSON mapping standard lead names to the channel names in your file. |
+| `models` | Yes | One or more of `arrhythmias`, `hf`, `attr`. Only the models included in your agreement with Idoven can be requested. Sent as a JSON array string. |
+| `channels_mapping_json` | Yes | JSON mapping standard lead names to the channel names in your file. Sent as a JSON string.|
 
 ### Channels mapping
 
 Keys are the standard leads: `I`, `II`, `III`, `aVR`, `aVL`, `aVF`, `V1`–`V6`. At least one is required.
 Values are the channel names as they appear in your file.
+
+Values are the channel names as they appear in your file.
+
+Channel names depend on the device vendor. For example, some devices name the first lead `Lead I` and others just `I`. Check the channel names in your files before building the mapping.
 
 ```json
 {
@@ -103,12 +107,18 @@ Values are the channel names as they appear in your file.
 }
 ```
 
+### JSON file format
+If you upload a `.json` file, it must contain:
+
+| Field | Required | Description |
+|---|---|---|
+| `sample_frequency` | Yes | The ECG file. Accepted: `.dcm/.dicom`, `.edf`, `.scp`, `.xml`, `.json`. The format is inferred from the file extension or content type. For JSON files, see JSON file format |
 ### Example
 
 ```bash
-curl -X POST https://upload-v3.staging.idoven.ai/v3/analyses/upload \
+curl -X POST https://upload-v3.sandbox.idoven.ai/v3/analyses/upload \
   -H "Authorization: Bearer <access_token>" \
-  -F "file=@input/example-01-edan-se12.dcm" \
+  -F "file=@input/<your-file>.dcm" \
   -F "contract_code=YOUR_CONTRACT" \
   -F "processing_type=willem" \
   -F 'models=["arrhythmias", "hf", "attr"]' \
