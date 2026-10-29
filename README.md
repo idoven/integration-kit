@@ -41,10 +41,8 @@ Each environment has its own credentials and `contract_code`. The endpoints and 
 
 | | Sandbox | Production |
 |---|---|---|
-| API host | `https://api.sandbox.idoven.ai` | Provided at go-live |
-| Upload host | `https://upload-v3.sandbox.idoven.ai` | Provided at go-live |
 | Reference documentation | [Sandbox API documentation](https://api.sandbox.idoven.ai/v3/docs) | [Production API documentation](https://api.idoven.ai/v3/docs) |
-| Interactive documentation | [Sandbox interactive documentation](https://api.sandbox.idoven.ai/v3/test) | Provided at go-live |
+| Interactive documentation | [Sandbox interactive documentation](https://api.sandbox.idoven.ai/v3/test) | [Production interactive documentation](https://api.idoven.ai/v3/test)|
 
 ## Integration flow
 
