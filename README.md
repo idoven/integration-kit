@@ -250,7 +250,7 @@ Codes starting with `500` are waves and intervals (measurements), not abnormalit
 | `*_score` | Model score between 0 and 1. Higher means higher likelihood of the disease |
 | `snomed_codes` | SNOMED CT code of the condition, when the level is relevant |
 
-Use `code` to show the result to users; the score is useful for your own thresholds or analytics.
+Use `code` to show the result to users. The score can be used to monitor how the models behave, but must never be shown to end users (see [7. Presenting the results to clinicians](#7-presenting-the-results-to-clinicians)).
 
 ---
 
@@ -258,29 +258,61 @@ Use `code` to show the result to users; the score is useful for your own thresho
 
 How Willem results must be shown in your user interface. Rules marked as **required** are mandatory; if you need to deviate from them, contact Idoven first. The rest are recommendations.
 
-### Disease results (`hf` and `attr` models)
-
-For each disease, Willem returns one of three levels in `diseases.<model>.code`. `<model>_level_low` is a negative result; `<model>_level_medium` and `<model>_level_high` are positive results, with `high` indicating a greater probability than `medium`. Each level is shown to clinicians as a suspicion level, based on the Positive Predictive Value (PPV) or Negative Predictive Value (NPV) obtained during the algorithm's clinical validation.
+### Common guidelines (all models)
 
 #### Required
 
-- **Disease name:** always write the full name of the disease wherever the result is shown: **Heart Failure** or **ATTR amyloidosis**. Do not use abbreviations or partial names.
-- **Terminology:** never use the word "risk" when showing or referring to the levels. Use "suspicion level" or "likelihood level" instead.
-- **Suspicion level and supporting data:** show the suspicion level that corresponds to the `code`, always together with its supporting data:
-
-| Disease | `code` | Suspicion level | Validation metric | Supporting data (show together with the suspicion level) |
-|---|---|---|---|---|
-| Heart Failure | `hf_level_low` | Borderline | NPV 69.11% | For this group, 69.11% of similar negative results correctly ruled out heart failure. |
-| Heart Failure | `hf_level_medium` | Suggestive | PPV 72.42% | For this group, 72.42% of similar positive results were confirmed to have heart failure. |
-| Heart Failure | `hf_level_high` | Highly Suggestive | PPV 93.00% | For this group, 93.00% of similar positive results were confirmed to have heart failure. |
-| ATTR amyloidosis | `attr_level_low` | Non-Suggestive | NPV 80.67% | For this group, 80.67% of similar negative results correctly ruled out ATTR-CM. |
-| ATTR amyloidosis | `attr_level_medium` | Suspicious | PPV 60.33% | For this group, 60.33% of similar positive results were confirmed to have ATTR-CM. |
-| ATTR amyloidosis | `attr_level_high` | Highly Suggestive | PPV 90.97% | For this group, 90.97% of similar positive results were confirmed to have ATTR-CM. |
+- **Scores:** the `*_score` fields can be used internally to monitor how the models behave, but they must **never** be shown to end users. Show the suspicion level instead.
+- **Terminology:** never use the word "risk" when showing or referring to Willem results. Use "suspicion level" or "likelihood level" instead.
+- **Names:** always write the full name of the disease or finding wherever the result is shown. Do not use abbreviations or partial names.
 
 #### Recommended
 
-- **Colors:** show positive results (medium and high levels) in red or similar warning tones, and negative results (low level) in green or blue.
-- **Follow-up action:** show a short follow-up action next to each result. The texts below apply to ATTR amyloidosis and are based on the American College of Cardiology (ACC) recommendations; adapt them if a different clinical framework applies to your users, and contact Idoven if in doubt. If space is limited, the supporting data in the table above takes priority.
+- **Willem UDI:** show the Willem device identifier (`UDI_willem` in the JSON results, or the `udi_willem` resource) whenever possible, for regulatory traceability.
+- **Layout:** show the results close to the ECG and the patient's clinical context, so clinicians can review them together without switching screens.
+- **Transparency:** do not hide or suppress any part of the results depending on their value. Willem is a diagnostic aid: the clinician keeps full responsibility for the diagnosis and needs the full picture.
+- **Accessibility:** keep the number of clicks needed to see the results to a minimum, so Willem fits naturally into the clinical workflow.
+- **Supporting documentation:** clinicians benefit from documentation that explains each model's purpose and output. Contact Idoven: suitable materials may already be available.
+
+### Disease models: how levels work
+
+For each disease, Willem returns one of three levels in `diseases.<model>.code`. `<model>_level_low` is a negative result; `<model>_level_medium` and `<model>_level_high` are positive results, with `high` indicating a greater probability than `medium`. Each level is shown to clinicians as a suspicion level, based on the Positive Predictive Value (PPV) or Negative Predictive Value (NPV) obtained during the algorithm's clinical validation.
+
+### Heart Failure (`hf` model)
+
+#### Required
+
+- **Disease name:** write **Heart Failure** in full.
+- **Suspicion level and supporting data:** show the suspicion level that corresponds to the `code`, always together with its supporting data:
+
+| `code` | Suspicion level | Validation metric | Supporting data (show together with the suspicion level) |
+|---|---|---|---|
+| `hf_level_low` | Borderline | NPV 69.11% | For this group, 69.11% of similar negative results correctly ruled out heart failure. |
+| `hf_level_medium` | Suggestive | PPV 72.42% | For this group, 72.42% of similar positive results were confirmed to have heart failure. |
+| `hf_level_high` | Highly Suggestive | PPV 93.00% | For this group, 93.00% of similar positive results were confirmed to have heart failure. |
+
+#### Recommended
+
+- **Colors:** show positive results (Suggestive, Highly Suggestive) in red or similar warning tones, and negative results (Borderline) in green or blue.
+- **Follow-up action:** show a short follow-up action next to each result, adapted to your clinical framework. Contact Idoven for recommended texts.
+
+### ATTR amyloidosis (`attr` model)
+
+#### Required
+
+- **Disease name:** write **ATTR amyloidosis** in full.
+- **Suspicion level and supporting data:** show the suspicion level that corresponds to the `code`, always together with its supporting data:
+
+| `code` | Suspicion level | Validation metric | Supporting data (show together with the suspicion level) |
+|---|---|---|---|
+| `attr_level_low` | Non-Suggestive | NPV 80.67% | For this group, 80.67% of similar negative results correctly ruled out ATTR-CM. |
+| `attr_level_medium` | Suspicious | PPV 60.33% | For this group, 60.33% of similar positive results were confirmed to have ATTR-CM. |
+| `attr_level_high` | Highly Suggestive | PPV 90.97% | For this group, 90.97% of similar positive results were confirmed to have ATTR-CM. |
+
+#### Recommended
+
+- **Colors:** show positive results (Suspicious, Highly Suggestive) in red or similar warning tones, and negative results (Non-Suggestive) in green or blue.
+- **Follow-up action:** show a short follow-up action next to each result. The texts below are based on the American College of Cardiology (ACC) recommendations; adapt them if a different clinical framework applies to your users, and contact Idoven if in doubt. If space is limited, the supporting data in the table above takes priority.
 
 | Suspicion level (ATTR amyloidosis) | Follow-up action |
 |---|---|
@@ -288,10 +320,18 @@ For each disease, Willem returns one of three levels in `diseases.<model>.code`.
 | Suspicious | Transthyretin Amyloid Cardiomyopathy (ATTR-CM) is considered possible. Further clinical evaluation may be appropriate, which could include cardiac biomarkers assessment (NT-proBNP and troponin) and transthoracic echocardiogram (TTE). Cardiac scintigraphy (e.g., Tc-PYP) with SPECT imaging may also be worth considering. Referral to an amyloidosis specialty center could be appropriate depending on the clinical context. |
 | Highly Suggestive | Transthyretin Amyloid Cardiomyopathy (ATTR-CM) is considered highly probable. A more detailed clinical evaluation is considered appropriate, including cardiac biomarkers assessment (such as NT-proBNP and troponin), and transthoracic echocardiogram (TTE). Cardiac scintigraphy (e.g., Tc-PYP) with SPECT imaging is also worth considering. Referral to an amyloidosis specialty center is worth considering depending on the clinical context. |
 
-- **Layout:** show the result close to the ECG and the patient's clinical context, so clinicians can review them together without switching screens.
-- **Transparency:** do not hide or suppress any part of the result depending on its value. Willem is a diagnostic aid: the clinician keeps full responsibility for the diagnosis and needs the full picture.
-- **Accessibility:** keep the number of clicks needed to see the result to a minimum, so Willem fits naturally into the clinical workflow.
-- **Supporting documentation:** clinicians benefit from documentation that explains the model's purpose and output. Contact Idoven: suitable materials may already be available.
+### Arrhythmias (`arrhythmias` model)
+
+For each detected event, Willem returns its start (`onset`), end (`offset`) and classification (`ontology_id`). See [Example: reading the JSON results](#example-reading-the-json-results).
+
+#### Required
+
+- **Event names:** show the name of each finding, not its `ontology_id`. Get the names from the [ontology endpoint](https://api.sandbox.idoven.ai/v3/docs#tag/Ontology/operation/get_ontology_descriptions_v3_ontology_get).
+
+#### Recommended
+
+- **Display:** show the detected events as labels on the ECG signal, as an event list and/or as a summary of counts, depending on your platform.
+- **Measurements:** codes starting with `500` are waves and intervals (measurements), not arrhythmias. Show them separately from the detected arrhythmias.
 
 ---
 
