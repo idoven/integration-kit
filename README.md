@@ -13,6 +13,18 @@ The models available to you (´arrhythmias´, ´hf´, ´attr´) depend on your a
 
 > ⚠️ Do not upload real patient data to the sandbox. Use the example files in the input/ folder or de-identified ECGs.
 
+## Environments
+
+| | Sandbox |
+|---|---|
+| Reference documentation | https://api.sandbox.idoven.ai/v3/docs |
+| Interactive documentation | https://api.sandbox.idoven.ai/v3/test (try requests from your browser) |
+
+Production hosts and credentials are provided at go-live.
+
+> [!TIP]
+> Send uploads to the **upload host**. The API host also accepts uploads, but only up to 100 MB and with a shorter timeout.
+
 ## API documentation (staging)
 
 | | URL |
