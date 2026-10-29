@@ -166,7 +166,8 @@ Recommended polling: every 2 seconds for the first 10 seconds, then every 5 seco
 ---
 
 ## 4. Download the outputs
-Request each output with the same endpoint and the `format` you need. See the [API documentation](https://api.sandbox.idoven.ai/v3/docs) for all available formats.
+
+Request each output with the same endpoint and the `format` you need. See [Interpreting the results](#6-interpreting-the-results) for the available formats and what each one contains.
 
 ### Example: JSON results
 
@@ -217,6 +218,16 @@ See the [API documentation](https://api.sandbox.idoven.ai/v3/docs) for all avail
 ---
 
 ## 6. Interpreting the results
+
+Each analysis can be downloaded in the following formats:
+
+- **`json`**: structured results with the detected findings, the disease model results and the device identifiers. See [JSON results](#json-results).
+- **`pdf`**: clinical report.
+- **`edf`**: the signal in EDF format, generated on demand.
+- **`dicom`**: the uploaded DICOM file, annotated with Idoven's interpretation. Only available for DICOM sources. See [Annotated DICOM](#annotated-dicom).
+- **`scp`** / **`xml`**: the uploaded file, annotated with the analysis results in its original format. Only available for sources in that format.
+
+The JSON results and the annotated DICOM are explained below as examples.
 
 ### Annotated DICOM
 
