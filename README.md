@@ -277,7 +277,7 @@ How Willem results must be shown in your user interface. Rules marked as **requi
 
 - **Willem disclaimer:** every interface that shows Willem results must show a disclaimer similar to this one:
 
-  > All findings and calculations on this report have been powered by Willem (AI-based Software as a Medical Device). Willem results are not intended to be the sole means of diagnosis or replace traditional methods of treatment. It is offered to physicians and clinicians on an advisory basis only, in conjunction with the physician’s knowledge of ECG patterns, patient background, clinical history, symptoms, and other diagnostic information. The Healthcare Professional is responsible to inform the patient that their diagnosis has been preliminary analyzed by AI.
+  > All findings and calculations have been powered by Willem (AI-based Software as a Medical Device). Willem results are not intended to be the sole means of diagnosis or replace traditional methods of treatment. It is offered to physicians and clinicians on an advisory basis only, in conjunction with the physician’s knowledge of ECG patterns, patient background, clinical history, symptoms, and other diagnostic information. The Healthcare Professional is responsible to inform the patient that their diagnosis has been preliminary analyzed by AI.
 
 - **Scores:** the `*_score` fields can be used internally to monitor how the models behave, but they must **never** be shown to end users. Show the suspicion level instead.
 - **Terminology:** never use the word "risk" when showing or referring to Willem results. Use "suspicion level" instead.
