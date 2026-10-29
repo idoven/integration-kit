@@ -186,12 +186,12 @@ curl "https://api.sandbox.idoven.ai/v3/analyses/<id>/download?format=json" \
 
 Download the file from `download_link`. **Links expire after 1 hour**; request a new one if needed. Do not store the link: store the analysis `id` instead.
 
-To read the JSON results, see [JSON results](#json-results).
+To read the JSON results, see [Example: reading the JSON results](#example-reading-the-json-results).
 
 ### Example: annotated DICOM
 
 When the source file is DICOM, Idoven returns the same file annotated with the analysis results,
-so it can be opened in your existing viewer or stored back in your PACS. To read it, see [Annotated DICOM](#annotated-dicom).
+so it can be opened in your existing viewer or stored back in your PACS. To read it, see [Example: reading the annotated DICOM](#example-reading-the-annotated-dicom).
 
 ```bash
 curl "https://api.sandbox.idoven.ai/v3/analyses/<id>/download?format=dicom" \
@@ -221,15 +221,15 @@ See the [API documentation](https://api.sandbox.idoven.ai/v3/docs) for all avail
 
 Each analysis can be downloaded in the following formats:
 
-- **`json`**: structured results with the detected findings, the disease model results and the device identifiers. See [JSON results](#json-results).
+- **`json`**: structured results with the detected findings, the disease model results and the device identifiers. See [Example: reading the JSON results](#example-reading-the-json-results).
 - **`pdf`**: clinical report.
 - **`edf`**: the signal in EDF format, generated on demand.
-- **`dicom`**: the uploaded DICOM file, annotated with Idoven's interpretation. Only available for DICOM sources. See [Annotated DICOM](#annotated-dicom).
+- **`dicom`**: the uploaded DICOM file, annotated with Idoven's interpretation. Only available for DICOM sources. See [Example: reading the annotated DICOM](#example-reading-the-annotated-dicom).
 - **`scp`** / **`xml`**: the uploaded file, annotated with the analysis results in its original format. Only available for sources in that format.
 
 The JSON results and the annotated DICOM are explained below as examples.
 
-### Annotated DICOM
+### Example: reading the annotated DICOM
 
 The annotated DICOM is a copy of the uploaded file with Idoven's interpretation added:
 
@@ -258,7 +258,7 @@ Premature ventricular complex (PVC) isolated early (Snomed codes: 251175005,1648
 > Some devices store their own interpretation in the file (e.g. EDAN writes it in
 > `WaveformAnnotationSequence`). That content is kept as is: **Idoven's results are only in `ImageComments`.**
 
-### JSON results
+### Example: reading the JSON results
 
 Main fields:
 
