@@ -285,7 +285,6 @@ How Willem results must be shown in your user interface. Rules marked as **requi
 - **Layout:** show the results close to the ECG and the patient's clinical context, so clinicians can review them together without switching screens.
 - **Transparency:** do not hide or suppress any part of the results depending on their value. Willem is a diagnostic aid: the clinician keeps full responsibility for the diagnosis and needs the full picture.
 - **Accessibility:** keep the number of clicks needed to see the results to a minimum, so Willem fits naturally into the clinical workflow.
-- **Supporting documentation:** clinicians benefit from documentation that explains each model's purpose and output. Contact Idoven: suitable materials may already be available.
 
 ### Disease models: how levels work
 
