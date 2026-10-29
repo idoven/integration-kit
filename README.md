@@ -297,11 +297,11 @@ For each disease, Willem returns one of three levels in `diseases.<model>.code`.
 - **Disease name:** write **Heart Failure** in full.
 - **Suspicion level and supporting data:** show the suspicion level that corresponds to the `code`, always together with its supporting data:
 
-| `code` | Suspicion level | Validation metric | Supporting data (show together with the suspicion level) |
-|---|---|---|---|
-| `hf_level_low` | Borderline | NPV 69.11% | For this group, 69.11% of similar negative results correctly ruled out heart failure. |
-| `hf_level_medium` | Suggestive | PPV 72.42% | For this group, 72.42% of similar positive results were confirmed to have heart failure. |
-| `hf_level_high` | Highly Suggestive | PPV 93.00% | For this group, 93.00% of similar positive results were confirmed to have heart failure. |
+| `code` | Suspicion level | Supporting data (show together with the suspicion level) |
+|---|---|---|
+| `hf_level_low` | Borderline | For this group, 69.11% of similar negative results correctly ruled out heart failure. |
+| `hf_level_medium` | Suggestive | For this group, 72.42% of similar positive results were confirmed to have heart failure. |
+| `hf_level_high` | Highly Suggestive | For this group, 93.00% of similar positive results were confirmed to have heart failure. |
 
 #### Recommended
 
@@ -319,11 +319,11 @@ For each disease, Willem returns one of three levels in `diseases.<model>.code`.
 - **Disease name:** write **ATTR amyloidosis** in full.
 - **Suspicion level and supporting data:** show the suspicion level that corresponds to the `code`, always together with its supporting data:
 
-| `code` | Suspicion level | Validation metric | Supporting data (show together with the suspicion level) |
-|---|---|---|---|
-| `attr_level_low` | Non-Suggestive | NPV 80.67% | For this group, 80.67% of similar negative results correctly ruled out ATTR-CM. |
-| `attr_level_medium` | Suspicious | PPV 60.33% | For this group, 60.33% of similar positive results were confirmed to have ATTR-CM. |
-| `attr_level_high` | Highly Suggestive | PPV 90.97% | For this group, 90.97% of similar positive results were confirmed to have ATTR-CM. |
+| `code` | Suspicion level | Supporting data (show together with the suspicion level) |
+|---|---|---|
+| `attr_level_low` | Non-Suggestive | For this group, 80.67% of similar negative results correctly ruled out ATTR-CM. |
+| `attr_level_medium` | Suspicious | For this group, 60.33% of similar positive results were confirmed to have ATTR-CM. |
+| `attr_level_high` | Highly Suggestive | For this group, 90.97% of similar positive results were confirmed to have ATTR-CM. |
 
 #### Recommended
 
