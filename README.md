@@ -370,17 +370,10 @@ When your integration works in the sandbox:
 1. Complete the checklist below.
 2. Contact your Idoven commercial or technical contact to request production access. You will receive production credentials, a new `contract_code` and the production hosts.
 3. Replace the sandbox hosts, credentials and `contract_code` with the production ones.
-4. Run a first analysis in production and check the results before going live.
-
-- [ ] Token refresh implemented (see [Log in](#1-log-in))
-- [ ] Polling implemented with backoff and a timeout
-- [ ] Errors handled (`401`, `413`, `422`)
-- [ ] Analysis `id` stored to retrieve results later
-- [ ] Results checked against the examples in the [`output/`](output/) folder
 
 ## Support
 
 Questions or issues: open a request in the [Idoven Support Portal](https://idoven.atlassian.net/servicedesk/customer/portals). Include the analysis id when reporting a problem.
 
-API version: v3 · Willem version: 2 · Last updated: 29/10/2026
+Idoven API version: 3 · Willem version: 2 · Last updated: 29/10/2026
 
