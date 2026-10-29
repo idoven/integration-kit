@@ -82,7 +82,15 @@ The response contains the analysis `id`. Keep it: you need it to [request the re
 
 ## 3. Request the results
 
-Analyses are processed asynchronously. Request a download link for the [format you need](#6-interpreting-the-results) and repeat the request until the analysis is ready. See [Get Analysis Download Link](https://api.sandbox.idoven.ai/v3/docs#tag/Downloads/operation/download_analysis_v3_analyses__id__download_get) for the possible responses.
+Analyses are processed asynchronously. Request a download link for the format you need and repeat the request until the analysis is ready. See [Get Analysis Download Link](https://api.sandbox.idoven.ai/v3/docs#tag/Downloads/operation/download_analysis_v3_analyses__id__download_get) for the possible responses.
+
+Available formats (`format` parameter):
+
+- **`json`**: structured results with the detected findings, the disease model results and the device identifiers. See [Example: reading the JSON results](#example-reading-the-json-results).
+- **`pdf`**: clinical report.
+- **`edf`**: the signal in EDF format, generated on demand.
+- **`dicom`**: the uploaded DICOM file, annotated with Idoven's interpretation. Only available for DICOM sources. See [Example: reading the annotated DICOM](#example-reading-the-annotated-dicom).
+- **`scp`** / **`xml`**: the uploaded file, annotated with the analysis results in its original format. Only available for sources in that format.
 
 Recommended polling: every 2 seconds for the first 10 seconds, then every 5 seconds. If the analysis is still processing after 5 minutes, [contact support](#support).
 
@@ -129,15 +137,7 @@ See [Get analysis resource](https://api.sandbox.idoven.ai/v3/docs#tag/Analyses/o
 
 ## 6. Interpreting the results
 
-Each analysis can be downloaded in the following formats:
-
-- **`json`**: structured results with the detected findings, the disease model results and the device identifiers. See [Example: reading the JSON results](#example-reading-the-json-results).
-- **`pdf`**: clinical report.
-- **`edf`**: the signal in EDF format, generated on demand.
-- **`dicom`**: the uploaded DICOM file, annotated with Idoven's interpretation. Only available for DICOM sources. See [Example: reading the annotated DICOM](#example-reading-the-annotated-dicom).
-- **`scp`** / **`xml`**: the uploaded file, annotated with the analysis results in its original format. Only available for sources in that format.
-
-The JSON results and the annotated DICOM are explained below as examples.
+The JSON results and the annotated DICOM are explained below as examples. For all available formats, see [3. Request the results](#3-request-the-results).
 
 ### Example: reading the annotated DICOM
 
