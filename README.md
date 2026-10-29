@@ -17,7 +17,6 @@ The models available to you (`arrhythmias`, `hf`, `attr`) depend on your agreeme
 
 | | Sandbox |
 |---|---|
-| API host | 	https://api.sandbox.idoven.ai |
 | Reference documentation | https://api.sandbox.idoven.ai/v3/docs |
 | Interactive documentation | https://api.sandbox.idoven.ai/v3/test|
 
@@ -80,7 +79,7 @@ curl -X POST https://api.sandbox.idoven.ai/v3/auth/token \
 
 ## 2. Upload an ECG file
 
-POST /v3/analyses/upload, as multipart/form-data. Send it to the same API host as the rest of the requests. Maximum file size: 100 MB. Larger files are rejected with 413 Payload Too Large.
+POST /v3/analyses/upload, as multipart/form-data. Send it to the same API host as the rest of the requests. Maximum file size: 6 GB.
 
 | Field | Required | Description |
 |---|---|---|
