@@ -303,6 +303,8 @@ For each disease, Willem returns one of three levels in `diseases.<model>.code`.
 | `hf_level_medium` | Suggestive | For this group, 72.42% of similar positive results were confirmed to have heart failure. |
 | `hf_level_high` | Highly Suggestive | For this group, 93.00% of similar positive results were confirmed to have heart failure. |
 
+- **Disclaimer:** at the bottom of the page or screen where the result is shown, include a disclaimer stating that the percentage applies to the whole group of patients with the same suspicion level in the clinical validation, not to the individual ECG. For example: *"Percentages refer to the group of similar results obtained during the algorithm's clinical validation, not to this individual ECG."*
+
 #### Recommended
 
 - **Colors:** show positive results (Suggestive, Highly Suggestive) in red or similar warning tones, and negative results (Borderline) in green or blue.
@@ -330,6 +332,8 @@ For each disease, Willem returns one of three levels in `diseases.<model>.code`.
 | `attr_level_low` | Non-Suggestive | For this group, 80.67% of similar negative results correctly ruled out ATTR-CM. |
 | `attr_level_medium` | Suspicious | For this group, 60.33% of similar positive results were confirmed to have ATTR-CM. |
 | `attr_level_high` | Highly Suggestive | For this group, 90.97% of similar positive results were confirmed to have ATTR-CM. |
+
+- **Disclaimer:** at the bottom of the page or screen where the result is shown, include a disclaimer stating that the percentage applies to the whole group of patients with the same suspicion level in the clinical validation, not to the individual ECG. For example: *"Percentages refer to the group of similar results obtained during the algorithm's clinical validation, not to this individual ECG."*
 
 #### Recommended
 
