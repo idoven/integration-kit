@@ -233,7 +233,7 @@ Each label is one finding on one lead:
 | `channel_name` | Lead where the finding was detected |
 | `onset`, `offset` | Start and end, in samples from the start of the recording |
 | `duration` | Duration in seconds |
-| `ontology_id` | Idoven code of the finding |
+| `ontology_id` | Idoven code of the finding. To display a label, use its `short_label` or `short_description` from the ontology endpoint, never the code |
 | `snomed_codes` | Equivalent SNOMED CT codes |
 | `hr_*` | Heart rate (bpm) during the finding, when applicable |
 
@@ -360,7 +360,7 @@ For each detected event, Willem returns its start (`onset`), end (`offset`) and 
 
 #### Recommended
 
-- **Display:** show the detected events as labels on the ECG signal, as an event list and/or as a summary of counts, depending on your platform.
+- **Display:** show the detected events as labels on the ECG signal, as an event list and/or as a summary of counts, depending on your platform. In all cases, name each label with its `short_label` or `short_description`.
 - **Measurements:** codes starting with `500` are waves and intervals (measurements), not arrhythmias. Show them separately from the detected arrhythmias.
 
 ---
