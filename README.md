@@ -9,7 +9,7 @@ You need the following from your Idoven contact:
 - Your contract_code
 - The models enabled for your contract
 
-The models available to you (arrhythmias, hf, attr) depend on your agreement with Idoven.
+The models available to you (´arrhythmias´, ´hf´, ´attr´) depend on your agreement with Idoven.
 
 > ⚠️ Do not upload real patient data to the sandbox. Use the example files in the input/ folder or de-identified ECGs.
 
