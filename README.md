@@ -341,7 +341,7 @@ Use them to check your parsing and display logic before using your own files. In
 
 ## Support
 
-Questions or issues: open a request in the [Idoven Service Desk](https://idoven.atlassian.net/servicedesk/customer/portals). Include the analysis id when reporting a problem.
+Questions or issues: open a request in the [Idoven Support Portal](https://idoven.atlassian.net/servicedesk/customer/portals). Include the analysis id when reporting a problem.
 
 API version: v3 · Last updated: 29/10/2026
 
