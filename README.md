@@ -254,6 +254,44 @@ Use `code` to show the result to users; the score is useful for your own thresho
 
 ---
 
+## 7. Presenting the results to clinicians
+
+How Willem results must be shown in your user interface. Rules marked as **required** are mandatory; if you need to deviate from them, contact Idoven first. The rest are recommendations.
+
+### ATTR amyloidosis (`attr` model)
+
+The `attr` model returns one of three likelihood levels in `diseases.attr.code`. `attr_level_low` is a negative result (ATTR is unlikely); `attr_level_medium` and `attr_level_high` are positive results, with `high` indicating a greater probability than `medium`.
+
+#### Required
+
+- **Disease name:** always write the full name, **ATTR amyloidosis**, wherever the result is shown. Do not use abbreviations or partial names.
+- **Terminology:** never use the word "risk" when showing or referring to ATTR levels. Use "suspicion level" or "likelihood level" instead.
+- **Label and supporting data:** show the label that corresponds to the level, always together with its supporting data:
+
+| `code` | Label | Supporting data (show together with the label) |
+|---|---|---|
+| `attr_level_low` | Non-Suggestive | For this group, 88.90% of similar negative results correctly ruled out ATTR-CM. |
+| `attr_level_medium` | Suspicious | For this group, 50% of similar positive results were confirmed to have ATTR-CM. |
+| `attr_level_high` | Highly Suggestive | For this group, 86.80% of similar positive results were confirmed to have ATTR-CM. |
+
+#### Recommended
+
+- **Colors:** show positive results (Suspicious, Highly Suggestive) in red or similar warning tones, and negative results (Non-Suggestive) in green or blue.
+- **Follow-up action:** show a short follow-up action next to each result. The texts below are based on the American College of Cardiology (ACC) recommendations; adapt them if a different clinical framework applies to your users, and contact Idoven if in doubt. If space is limited, the supporting data in the table above takes priority.
+
+| Label | Follow-up action |
+|---|---|
+| Non-Suggestive | Transthyretin Amyloid Cardiomyopathy (ATTR-CM) is considered unlikely. Routine clinical follow-up may be appropriate, and further investigation is generally not necessary unless clinical suspicion recommends it. |
+| Suspicious | Transthyretin Amyloid Cardiomyopathy (ATTR-CM) is considered possible. Further clinical evaluation may be appropriate, which could include cardiac biomarkers assessment (NT-proBNP and troponin) and transthoracic echocardiogram (TTE). Cardiac scintigraphy (e.g., Tc-PYP) with SPECT imaging may also be worth considering. Referral to an amyloidosis specialty center could be appropriate depending on the clinical context. |
+| Highly Suggestive | Transthyretin Amyloid Cardiomyopathy (ATTR-CM) is considered highly probable. A more detailed clinical evaluation is considered appropriate, including cardiac biomarkers assessment (such as NT-proBNP and troponin), and transthoracic echocardiogram (TTE). Cardiac scintigraphy (e.g., Tc-PYP) with SPECT imaging is also worth considering. Referral to an amyloidosis specialty center is worth considering depending on the clinical context. |
+
+- **Layout:** show the result close to the ECG and the patient's clinical context, so clinicians can review them together without switching screens.
+- **Transparency:** do not hide or suppress any part of the result depending on its value. Willem is a diagnostic aid: the clinician keeps full responsibility for the diagnosis and needs the full picture.
+- **Accessibility:** keep the number of clicks needed to see the result to a minimum, so Willem fits naturally into the clinical workflow.
+- **Supporting documentation:** clinicians benefit from documentation that explains the model's purpose and output. Contact Idoven: suitable materials may already be available.
+
+---
+
 ## Examples
 
 - [`input/`](input/): example ECG files from different devices, as uploaded to the API.
