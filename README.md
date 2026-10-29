@@ -131,7 +131,24 @@ curl "https://api.sandbox.idoven.ai/v3/analyses/<id>/resources/label" \
   -H "Authorization: Bearer <access_token>"
 ```
 
-See [Get analysis resource](https://api.sandbox.idoven.ai/v3/docs#tag/Analyses/operation/get_analysis_resource_v3_analyses__id__resources__resource_type__get) for all available resource types.
+Available resource types (`resource_type` parameter):
+
+| `resource_type` | Content |
+|---|---|
+| `label` | Detected findings (labels) in Parquet format |
+| `label_version` | Label versions in Parquet format |
+| `disease` | Disease model results |
+| `heartbeat` | Detected heartbeats |
+| `hr_bpm` | Heart rate series |
+| `hrv_bpm` | Heart rate variability series |
+| `metadata` | Recording and device metadata |
+| `clinical_data` | Clinical data sent with the analysis |
+| `signal` | Processed signal in IDO format |
+| `source` | Original uploaded file |
+| `report` | Report |
+| `udi_willem` | Willem™ device UDI (regulatory traceability) |
+
+See [Get analysis resource](https://api.sandbox.idoven.ai/v3/docs#tag/Analyses/operation/get_analysis_resource_v3_analyses__id__resources__resource_type__get) for the request details.
 
 ---
 
