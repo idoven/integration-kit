@@ -145,8 +145,9 @@ Recommended polling: every 2 seconds for the first 10 seconds, then every 5 seco
 ---
 
 ## 4. Download the outputs
+Request each output with the same endpoint and the `format` you need. See the API documentation for all available formats.
 
-### JSON results
+### Example: JSON results
 
 ```bash
 curl "https://api.staging.idoven.ai/v3/analyses/<id>/download?format=json" \
@@ -163,7 +164,7 @@ curl "https://api.staging.idoven.ai/v3/analyses/<id>/download?format=json" \
 
 Download the file from `download_link`. **Links expire after 1 hour**; request a new one if needed. Do not store the link: store the analysis `id` instead.
 
-### Annotated DICOM
+### Example: annotated DICOM
 
 When the source file is DICOM, Idoven returns the same file annotated with the analysis results,
 so it can be opened in your existing viewer or stored back in your PACS.
@@ -172,25 +173,6 @@ so it can be opened in your existing viewer or stored back in your PACS.
 curl "https://api.sandbox.idoven.ai/v3/analyses/<id>/download?format=dicom" \
   -H "Authorization: Bearer <access_token>"
 ```
-
-The annotated DICOM:
-
-- Keeps the original waveform, study and series.
-- Gets a **new SOP Instance UID**, so it can be stored next to the original instance.
-- Contains the interpretation in `ImageComments` (UTF-8), one line per finding with its SNOMED CT codes
-  and number of events.
-
-### Other formats
-
-| `format` | Output |
-|---|---|
-| `pdf` | Clinical report |
-| `json` | Structured results |
-| `edf` | Signal in EDF, generated on demand |
-| `dicom` / `scp` / `xml` | Annotated file in the original format (only for sources in that format) |
-
-Optional parameter `download_link_content_disposition`: `inline` (open in the browser) or
-`attachment` (force download). If omitted, the storage default applies.
 
 ---
 
@@ -206,21 +188,7 @@ to show the detected findings in your UI, trigger alerts or store measurements i
 curl "https://api.sandbox.idoven.ai/v3/analyses/<id>/resources/label" \
   -H "Authorization: Bearer <access_token>"
 ```
-
-| `resource_type` | Content |
-|---|---|
-| `label` | Detected findings (labels) in Parquet format |
-| `label_version` | Label versions in Parquet format |
-| `disease` | Disease model results |
-| `heartbeat` | Detected heartbeats |
-| `hr_bpm` | Heart rate series |
-| `hrv_bpm` | Heart rate variability series |
-| `metadata` | Recording and device metadata |
-| `clinical_data` | Clinical data sent with the analysis |
-| `signal` | Processed signal in IDO format |
-| `source` | Original uploaded file |
-| `report` | Report |
-| `udi_willem` | Willem™ device UDI (regulatory traceability) |
+See the API documentation for all available resource types.
 
 ---
 
